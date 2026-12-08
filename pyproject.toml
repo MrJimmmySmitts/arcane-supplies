@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Arcane Supplies: keep a magic shop for a week, between the guild, the townsfolk and the guard, on the desktop and Android."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
 dependencies = [
     # The libraries from alloworld-kits, by tag (as requirements/libs.txt).
