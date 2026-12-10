@@ -5,6 +5,8 @@ plan). The Storefront was a single timed day of serving customers. Arcane Suppli
 makes it a magic shop kept for a week, with three factions to please and a smuggler
 to tempt you. Decided 2026-12-08.
 
+How it began, inside Number Go Up, is in [origins.md](origins.md).
+
 ## The week
 
 A week is one game of seven days (`week/game.py`). It isn't saved partway: a week takes
