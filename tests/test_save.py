@@ -7,12 +7,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from records_help import bests, book
 from savekit.check import DamagedError
 
 from arcanesupplies.save import (
     MOST_BYTES,
     MOST_NUMBER,
     NAME,
+    RANKING,
     VERSION,
     Save,
     load,
@@ -39,14 +41,21 @@ class SaveTests(SaveTestCase):
         self.assertEqual(load(self.path), (Save(), ""))
 
     def test_a_save_comes_back_as_it_was_kept(self) -> None:
-        save = Save(42, "classic", {"week": 412, "classic": 30}, {"week": 5}, 96, 3)
+        save = Save(42, "classic", book({"week": 412, "classic": 30}), {"week": 5}, 96, 3)
         store(self.path, save)
         self.assertEqual(read(self.path), save)
         self.assertFalse(self.path.with_name(NAME + ".partial").exists(), "written whole")
         kept = json.loads(self.path.read_text(encoding="utf-8"))
         self.assertEqual(kept["version"], VERSION)
-        self.assertEqual(kept["best"], {"week": 412, "classic": 30})
+        self.assertEqual(bests(read(self.path)), {"week": 412, "classic": 30})
+        self.assertNotIn("best", kept, "the records instead")
+        self.assertEqual(kept["records"]["week"]["ranking"], "highest")
         self.assertEqual((kept["best_day"], kept["weeks"]), (96, 3))
+
+    def test_a_save_from_before_the_records_keeps_its_best_scores(self) -> None:
+        self.write({"version": VERSION, "best": {"week": 77}})
+        board = read(self.path).records.board("week", RANKING)
+        self.assertEqual([(e.score, e.at) for e in board.entries], [(77, None)])
 
     def test_an_older_save_without_some_tables_still_reads(self) -> None:
         self.write({"version": VERSION, "xp": 5})
@@ -68,6 +77,12 @@ class HostileSaveTests(SaveTestCase):
             "unknown mode's best": {**good, "best": {"tetris": 1}},
             "a negative best": {**good, "best": {"week": -1}},
             "best not a table": {**good, "best": [1]},
+            "records not a table": {**good, "records": [1]},
+            "records of no such mode": {**good, "records": {"tetris": {"ranking": "highest"}}},
+            "a record's score a word": {
+                **good,
+                "records": {"classic": {"ranking": "highest", "entries": [{"score": "x"}]}},
+            },
             "a negative best day": {**good, "best_day": -3},
             "huge weeks": {**good, "weeks": MOST_NUMBER + 1},
             "a long table": {**good, "played": {str(n): 1 for n in range(100)}},

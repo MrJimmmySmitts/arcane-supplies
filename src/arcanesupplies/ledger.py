@@ -7,11 +7,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
+
+from recordkit.entry import Entry, utc_now
 
 from arcanesupplies.classic.store import Store
 from arcanesupplies.modes import CLASSIC, WEEK
 from arcanesupplies.progress import level_for, xp_earned
-from arcanesupplies.save import Save
+from arcanesupplies.save import RANKING, Save, best
 from arcanesupplies.week.game import DAYS, Week
 
 
@@ -39,17 +42,18 @@ class Finished:
         return self.level_after > self.level_before
 
 
-def note(save: Save, game: Store | Week) -> Finished:
+def note(save: Save, game: Store | Week, at: datetime | None = None) -> Finished:
     """Note ``game`` in ``save``: its score, its best day and its experience."""
     mode, days, shut = CLASSIC, 0, False
     if isinstance(game, Week):
         mode, days, shut = WEEK, len(game.takings), game.shut
         save.best_day = max([save.best_day, *game.takings])
         save.weeks += days >= DAYS and not shut
-    before = save.best.get(mode, 0)
+    before = best(save, mode)
     level_before = level_for(save.xp)
     xp = xp_earned(game)
     save.xp += xp
     save.played[mode] = save.played.get(mode, 0) + 1
-    save.best[mode] = max(before, game.score)
+    entry = Entry(game.score, game.seconds, won=game.won, at=at or utc_now())
+    save.records.note(mode, entry, RANKING)
     return Finished(mode, game.score, before, days, shut, xp, level_before, level_for(save.xp))

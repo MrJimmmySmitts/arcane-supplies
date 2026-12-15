@@ -17,6 +17,8 @@ try:
 except ImportError:  # the desktop is optional
     QApplication = None  # type: ignore[assignment,misc]
 
+from records_help import bests, book
+
 from arcanesupplies.classic.store import Store
 from arcanesupplies.modes import CLASSIC, WEEK
 from arcanesupplies.palette import DARK, LIGHT
@@ -34,7 +36,7 @@ class WindowTests(unittest.TestCase):
         self._dir = tempfile.TemporaryDirectory()
         self.addCleanup(self._dir.cleanup)
         self.path = Path(self._dir.name) / NAME
-        store(self.path, Save(xp=xp_for(2) + 1, best={WEEK: 1_250}))
+        store(self.path, Save(xp=xp_for(2) + 1, records=book({WEEK: 1_250})))
         self.window = ShopWindow(self.path, seed=1)
         self.addCleanup(self.window.close)
         self.window.show()
@@ -59,7 +61,7 @@ class WindowTests(unittest.TestCase):
         game.end()
         self.page.view.tick(0.1)
         self.assertIn("your best yet!", self.window.statusBar().currentMessage())
-        self.assertEqual(read(self.path).best[WEEK], 1_300)
+        self.assertEqual(bests(read(self.path))[WEEK], 1_300)
         self.assertEqual(self.window.shopkeeper.text(), "Shopkeeper 2 · 3/4 XP")
 
     def test_a_mode_is_remembered(self) -> None:

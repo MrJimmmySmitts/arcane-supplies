@@ -135,3 +135,10 @@ The phone lays the shop out upright (`week/layout.py`): the shelves in up to two
 of three, each with its crate button under it, then the counter, the deal, the
 standings, the queue, and the till at the bottom. In the evening, the deal's place
 holds Open shop, and the queue's holds the day's summary and the smuggler.
+
+## Records
+
+Each mode keeps its top 10 scores, each with the day it was played. A win always pops
+them up (arcadeshell's records), the new game marked and the other mode's a pick away;
+any other game does if it places, so the first ten games of a mode always do, then only
+the ones that make the top 10.

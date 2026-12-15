@@ -6,6 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from arcadeshell.records import record_text
+from records_help import bests, book, top
+
 from arcanesupplies.classic.store import Store
 from arcanesupplies.keeper import Keeper
 from arcanesupplies.ledger import note
@@ -72,18 +75,18 @@ class LedgerTests(unittest.TestCase):
         done = note(save, week(300, [40, 90, 60, 50, 30, 20, 10]))
         self.assertTrue(done.new_best, "a first week")
         self.assertEqual((done.days, done.xp, save.xp), (DAYS, DAYS, DAYS))
-        self.assertEqual((save.best, save.played), ({WEEK: 300}, {WEEK: 1}))
+        self.assertEqual((bests(save), save.played), ({WEEK: 300}, {WEEK: 1}))
         self.assertEqual((save.best_day, save.weeks), (90, 1))
         cut = note(save, week(100, [20, 120], shut=True))
         self.assertFalse(cut.new_best)
         self.assertTrue(cut.shut)
-        self.assertEqual((save.best[WEEK], save.best_day, save.weeks), (300, 120, 1))
+        self.assertEqual((bests(save)[WEEK], save.best_day, save.weeks), (300, 120, 1))
 
     def test_a_classic_day_has_its_own_best_and_teaches_nothing(self) -> None:
         save = Save()
         done = note(save, classic(250))
         self.assertEqual((done.mode, done.days, done.xp, save.xp), (CLASSIC, 0, 0, 0))
-        self.assertEqual((save.best, save.best_day), ({CLASSIC: 250}, 0))
+        self.assertEqual((bests(save), save.best_day), ({CLASSIC: 250}, 0))
 
 
 class WordsTests(unittest.TestCase):
@@ -102,7 +105,9 @@ class WordsTests(unittest.TestCase):
     def test_the_shopkeeper_and_the_records(self) -> None:
         self.assertEqual(keeper_text(Progress(STEP + 1)), f"Shopkeeper 2 · 1/{2 * STEP} XP")
         self.assertIn("every shelf", keeper_text(Progress(xp_for(TOP))))
-        save = Save(best={WEEK: 1500}, played={WEEK: 4, CLASSIC: 1}, best_day=180, weeks=3)
+        save = Save(
+            records=book({WEEK: 1500}), played={WEEK: 4, CLASSIC: 1}, best_day=180, weeks=3
+        )
         self.assertEqual(
             record_lines(save),
             (
@@ -130,7 +135,7 @@ class KeeperTests(unittest.TestCase):
     def test_it_gives_the_screens_the_shopkeeper_the_mode_and_the_best(self) -> None:
         self.assertEqual(self.keeper.player(SPEC), Shopkeeper(1))
         self.assertEqual(self.keeper.variant(SPEC), WEEK)
-        self.assertEqual(self.keeper.records(SPEC, WEEK).text(timed=False, score=0), "0")
+        self.assertEqual(record_text(self.keeper.records(SPEC, WEEK), 0), "0")
         self.assertIs(self.keeper.colours, DARK)
         self.assertIsNone(self.keeper.prize_earned(SPEC), "no prizes on its own")
 
@@ -146,9 +151,9 @@ class KeeperTests(unittest.TestCase):
         self.assertIn("your best yet!", said)
         self.assertIn("level 2", said)
         self.assertEqual(self.changes, 1)
-        self.assertEqual(read(self.path).best, {WEEK: 600})
+        self.assertEqual(bests(read(self.path)), {WEEK: 600})
         self.assertEqual(self.keeper.player(SPEC).level, 2)
-        self.assertEqual(self.keeper.records(SPEC, WEEK).best, 600)
+        self.assertEqual(top(self.keeper.records(SPEC, WEEK)), 600)
         self.keeper.say("hello")
         self.assertEqual(self.told, ["hello"])
 

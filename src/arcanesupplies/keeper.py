@@ -13,12 +13,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from arcadeshell.records import Records
-
 from arcanesupplies.classic.store import Store
 from arcanesupplies.ledger import note
 from arcanesupplies.progress import Progress
-from arcanesupplies.save import load, store
+from arcanesupplies.save import RANKING, load, store
 from arcanesupplies.shopkeeper import Shopkeeper
 from arcanesupplies.week.game import Week
 from arcanesupplies.words import finished_text
@@ -26,6 +24,7 @@ from arcanesupplies.words import finished_text
 if TYPE_CHECKING:
     from arcadekit.core import ArcadeGame
     from arcadeshell.spec import GameSpec
+    from recordkit.board import Board
     from sketchkit.palette import Palette
 
 
@@ -69,10 +68,10 @@ class Keeper:
             self.save.mode = variant
             store(self.path, self.save)
 
-    def records(self, spec: GameSpec[Any], variant: str) -> Records:
-        """Return the best score in the mode ``variant``."""
+    def records(self, spec: GameSpec[Any], variant: str) -> Board:
+        """Return the top 10 scores at ``variant`` (the mode)."""
         del spec
-        return Records(best=self.save.best.get(variant, 0))
+        return self.save.records.board(variant, RANKING)
 
     def finished(self, spec: GameSpec[Any], game: ArcadeGame, variant: str) -> str:
         """Note a finished game and write the save; return what to say about it."""

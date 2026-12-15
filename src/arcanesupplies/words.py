@@ -5,7 +5,7 @@ from __future__ import annotations
 from arcanesupplies.ledger import Finished
 from arcanesupplies.modes import CLASSIC, WEEK
 from arcanesupplies.progress import Progress
-from arcanesupplies.save import Save
+from arcanesupplies.save import Save, best
 
 
 def finished_text(done: Finished) -> str:
@@ -40,8 +40,8 @@ def record_lines(save: Save) -> tuple[str, ...]:
     weeks = save.played.get(WEEK, 0)
     classic = save.played.get(CLASSIC, 0)
     return (
-        f"Week: best {save.best.get(WEEK, 0):,}c, {weeks:,} weeks",
-        f"Classic: best {save.best.get(CLASSIC, 0):,}c, {classic:,} days",
+        f"Week: best {best(save, WEEK):,}c, {weeks:,} weeks",
+        f"Classic: best {best(save, CLASSIC):,}c, {classic:,} days",
         f"Best day's takings: {save.best_day:,}c",
         f"Weeks kept to the end: {save.weeks:,}",
     )
