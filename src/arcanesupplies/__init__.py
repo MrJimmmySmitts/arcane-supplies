@@ -7,6 +7,7 @@ shop, its customers, a day, the smuggler and the week), :mod:`arcanesupplies.cla
 their progress (:mod:`arcanesupplies.progress`) are kept in a save
 (:mod:`arcanesupplies.save`, :mod:`arcanesupplies.ledger`); :mod:`arcanesupplies.keeper`
 is the host arcadeshell's screens are given, and :mod:`arcanesupplies.spec` the game
-as they show it. The apps: :mod:`arcanesupplies.desktop` (Qt) and
+as they show it; :mod:`arcanesupplies.embed` is all another app takes. The apps:
+:mod:`arcanesupplies.desktop` (Qt) and
 :mod:`arcanesupplies.phone` (Flet).
 """
