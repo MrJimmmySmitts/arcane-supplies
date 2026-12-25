@@ -6,7 +6,8 @@ import subprocess
 import sys
 import unittest
 
-STANDALONE = ("arcanesupplies.keeper", "arcanesupplies.save", "arcanesupplies.ledger",
+STANDALONE = ("arcanesupplies.app", "arcanesupplies.keeper", "arcanesupplies.save",
+              "arcanesupplies.ledger",
               "arcanesupplies.progress", "arcanesupplies.words", "arcanesupplies.desktop",
               "arcanesupplies.phone", "arcanesupplies.__main__", "PySide6", "flet")  # fmt: skip
 
