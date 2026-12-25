@@ -20,7 +20,7 @@ dependencies = [
     "arcadeshell>=0.9.13,<0.10",
     "savekit>=0.1.1,<0.2",
     "recordkit>=0.1.0,<0.2",
-    "hudkit>=0.1.1,<0.2",  # menukit's
+    "hudkit>=0.1.1,<0.2",  # the shop's pages, and menukit's
 ]
 
 [project.optional-dependencies]
@@ -105,7 +105,7 @@ extend_exclude = ["tools", "packaging", "mobile", "tests"]
 # arcadeshell's own libraries: declared so that pip takes the release tested with it.
 [tool.deptry.per_rule_ignores]
 # The window is arcadeshell's, so only it imports PySide6: the desktop extra still installs it.
-DEP002 = ["menukit", "settingskit", "hudkit", "PySide6-Essentials"]
+DEP002 = ["menukit", "settingskit", "PySide6-Essentials"]
 
 [tool.deptry.package_module_name_map]
 PySide6-Essentials = "PySide6"

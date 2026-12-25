@@ -136,6 +136,9 @@ of three, each with its crate button under it, then the counter, the deal, the
 standings, the queue, and the till at the bottom. In the evening, the deal's place
 holds Open shop, and the queue's holds the day's summary and the smuggler.
 
+The day, the evening and the week's end are each a page of AlloEngine's pieces (`drawing/`): a
+shelf or a button says how it's drawn and what a press on it does.
+
 ## Records
 
 Each mode keeps its top 10 scores, each with the day it was played. A win always pops

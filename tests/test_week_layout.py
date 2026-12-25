@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from arcanesupplies.classic.layout import Box
+from hudkit.place import Box
+
 from arcanesupplies.week.layout import SPOTS, WeekLayout, layout_for
 from arcanesupplies.week.wares import SHELF_LEVELS, SHELVES_FIRST
 
@@ -12,12 +13,7 @@ COUNTS = range(SHELVES_FIRST, SHELVES_FIRST + len(SHELF_LEVELS) + 1)
 
 
 def overlap(a: Box, b: Box) -> bool:
-    return (
-        a.left < b.left + b.width
-        and b.left < a.left + a.width
-        and a.top < b.top + b.height
-        and b.top < a.top + a.height
-    )
+    return a.x < b.right and b.x < a.right and a.y < b.bottom and b.y < a.bottom
 
 
 def day_parts(layout: WeekLayout) -> list[tuple[str, Box]]:
@@ -37,10 +33,10 @@ def evening_parts(layout: WeekLayout) -> list[tuple[str, Box]]:
 
 def inside(inner: Box, outer: Box) -> bool:
     return (
-        outer.left <= inner.left
-        and inner.left + inner.width <= outer.left + outer.width
-        and outer.top <= inner.top
-        and inner.top + inner.height <= outer.top + outer.height
+        outer.x <= inner.x
+        and inner.right <= outer.right
+        and outer.y <= inner.y
+        and inner.bottom <= outer.bottom
     )
 
 
@@ -53,9 +49,9 @@ class WeekLayoutTests(unittest.TestCase):
                 for parts in (day_parts(layout), evening_parts(layout)):
                     for at, (name, box) in enumerate(parts):
                         with self.subTest(tall=tall, count=count, part=name):
-                            self.assertGreaterEqual(min(box.left, box.top), 0)
-                            self.assertLessEqual(box.left + box.width, layout.width)
-                            self.assertLessEqual(box.top + box.height, layout.rule)
+                            self.assertGreaterEqual(min(box.x, box.y), 0)
+                            self.assertLessEqual(box.right, layout.width)
+                            self.assertLessEqual(box.bottom, layout.rule)
                             for other, box2 in parts[at + 1 :]:
                                 self.assertFalse(overlap(box, box2), f"{name} and {other}")
                 self.assertTrue(inside(layout.haggle, layout.deal))

@@ -12,26 +12,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from hudkit.place import Box
+
 SPOTS = 5  # places in the queue
-
-
-@dataclass(frozen=True)
-class Box:
-    """A rectangle of the shop, in its units."""
-
-    left: float
-    top: float
-    width: float
-    height: float
-
-    def holds(self, x: float, y: float) -> bool:
-        """Return whether (``x``, ``y``) is inside."""
-        return self.left <= x <= self.left + self.width and self.top <= y <= self.top + self.height
-
-    @property
-    def middle(self) -> tuple[float, float]:
-        """Return its middle point."""
-        return self.left + self.width / 2, self.top + self.height / 2
 
 
 @dataclass(frozen=True)
@@ -67,7 +50,7 @@ def _wide() -> StoreLayout:
         width,
         height,
         shelves,
-        tuple(Box(box.left + 0.6, 7.0, box.width - 1.2, 1.4) for box in shelves),
+        tuple(Box(box.x + 0.6, 7.0, box.width - 1.2, 1.4) for box in shelves),
         counter=Box(1.0, 9.3, 20.0, 0.8),
         deal=Box(22.4, 9.0, 8.6, 4.6),
         haggle=Box(22.7, 11.7, 3.9, 1.5),
@@ -89,13 +72,13 @@ def _tall() -> StoreLayout:
     pitch, shelf = 4.75, 4.4
     shelves = tuple(Box(0.6 + i * pitch, 0.8, shelf, 5.4) for i in range(4))
     deal = Box(0.6, 9.4, 18.8, 4.6)
-    button = (deal.top + 2.6, 1.7)  # top, height
+    button = (deal.y + 2.6, 1.7)  # top, height
     status = 21.9
     return StoreLayout(
         width,
         height,
         shelves,
-        tuple(Box(box.left + 0.2, 6.5, box.width - 0.4, 1.7) for box in shelves),
+        tuple(Box(box.x + 0.2, 6.5, box.width - 0.4, 1.7) for box in shelves),
         counter=Box(0.6, 8.5, 18.8, 0.6),
         deal=deal,
         haggle=Box(1.4, button[0], 8.2, button[1]),

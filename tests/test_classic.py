@@ -5,22 +5,25 @@ from __future__ import annotations
 import unittest
 
 from arcadekit.core import STEPS_A_SECOND, Control, Phase, replay
+from hudkit.place import Box
 
-from arcanesupplies.classic.layout import SPOTS, TALL, WIDE, Box, StoreLayout
-from arcanesupplies.classic.store import (
+from arcanesupplies.classic.goods import (
     CRATE,
-    DAY,
-    DELIVERY,
-    FIRST_AT,
     GOODS,
     MOST_STOCK,
-    QUEUE,
     STARS,
-    START_COIN,
-    START_STOCK,
     Customer,
     Good,
     Note,
+)
+from arcanesupplies.classic.layout import SPOTS, TALL, WIDE, StoreLayout
+from arcanesupplies.classic.store import (
+    DAY,
+    DELIVERY,
+    FIRST_AT,
+    QUEUE,
+    START_COIN,
+    START_STOCK,
     Store,
 )
 
@@ -106,7 +109,7 @@ class SellingTests(unittest.TestCase):
     def test_clicking_a_shelf_sells_from_it(self) -> None:
         wanting(self.game, Good.BREAD, 4, 4)
         shelf = WIDE.shelves[0]
-        self.game.point(shelf.left + 1, shelf.top + 1)
+        self.game.point(shelf.x + 1, shelf.y + 1)
         self.assertEqual(self.game.coin, START_COIN + 4)
 
 
@@ -122,12 +125,7 @@ def boxes(layout: StoreLayout) -> list[tuple[str, Box]]:
 
 
 def overlap(a: Box, b: Box) -> bool:
-    return (
-        a.left < b.left + b.width
-        and b.left < a.left + a.width
-        and a.top < b.top + b.height
-        and b.top < a.top + a.height
-    )
+    return a.x < b.right and b.x < a.right and a.y < b.bottom and b.y < a.bottom
 
 
 class LayoutTests(unittest.TestCase):
@@ -137,17 +135,17 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(len(layout.shelves), len(GOODS))
             self.assertEqual(len(layout.spots), SPOTS)
             for name, box in named:
-                inside = box.left >= 0 and box.top >= 0
-                inside = inside and box.left + box.width <= layout.width
-                self.assertTrue(inside and box.top + box.height <= layout.height, name)
-                self.assertLess(box.top + box.height, layout.rule, f"{name} is over the status")
+                inside = box.x >= 0 and box.y >= 0
+                inside = inside and box.right <= layout.width
+                self.assertTrue(inside and box.bottom <= layout.height, name)
+                self.assertLess(box.bottom, layout.rule, f"{name} is over the status")
             for i, (name, box) in enumerate(named):
                 for other, place in named[i + 1 :]:
                     self.assertFalse(overlap(box, place), f"{name} and {other}")
             deal = layout.deal
             for button in (layout.haggle, layout.away):
-                self.assertTrue(button.left >= deal.left and button.top >= deal.top + 2.0)
-                self.assertLessEqual(button.top + button.height, deal.top + deal.height)
+                self.assertTrue(button.x >= deal.x and button.y >= deal.y + 2.0)
+                self.assertLessEqual(button.bottom, deal.bottom)
             self.assertFalse(overlap(layout.haggle, layout.away))
 
     def test_the_upright_layout_is_taller_than_wide(self) -> None:
@@ -159,16 +157,16 @@ class LayoutTests(unittest.TestCase):
 
     def test_taps_on_the_upright_layout_sell_haggle_and_order(self) -> None:
         game = Store(1, TALL)
-        game.point(*TALL.shelves[0].middle)  # (opens the shop)
+        game.point(*TALL.shelves[0].centre)  # (opens the shop)
         wanting(game, Good.CHEESE, 4, 7)
-        game.point(*TALL.haggle.middle)
+        game.point(*TALL.haggle.centre)
         self.assertEqual(game.front.offer if game.front else 0, 5)
-        game.point(*TALL.shelves[GOODS.index(Good.CHEESE)].middle)
+        game.point(*TALL.shelves[GOODS.index(Good.CHEESE)].centre)
         self.assertEqual(game.coin, START_COIN + 5)
-        game.point(*TALL.orders[0].middle)
+        game.point(*TALL.orders[0].centre)
         self.assertIn(Good.BREAD, game.arriving)
         wanting(game, Good.ROPE, 12, 12)
-        game.point(*TALL.away.middle)
+        game.point(*TALL.away.centre)
         self.assertEqual(game.queue, [])
 
 
@@ -253,7 +251,7 @@ class StockTests(unittest.TestCase):
         self.game.stock[Good.CHEESE] = 0
         self.game.press(Control.DOWN)
         button = WIDE.orders[1]
-        self.game.point(button.left + 0.5, button.top + 0.5)
+        self.game.point(button.x + 0.5, button.y + 0.5)
         self.assertEqual(set(self.game.arriving), {Good.BREAD, Good.CHEESE})
 
 
@@ -273,7 +271,7 @@ class DayTests(unittest.TestCase):
             front = game.front
             if front is not None and second % 3:
                 shelf = WIDE.shelves[GOODS.index(front.good)]
-                game.point(shelf.left + 1, shelf.top + 1)  # (a click: noted for the replay)
+                game.point(shelf.x + 1, shelf.y + 1)  # (a click: noted for the replay)
             elif second % 7 == 0:
                 game.press(Control.DOWN)
                 game.release(Control.DOWN)

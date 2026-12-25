@@ -258,24 +258,24 @@ class WeekTests(unittest.TestCase):
         week.day.next_at = 10**9
         layout = week.layout
         week.day.queue = [customer(Faction.GUILD, Ware.CRYSTAL, offer=10, limit=20)]
-        week.pointed(*layout.haggle.middle, alt=False)
-        week.pointed(*layout.shelves[2].middle, alt=False)
+        week.pointed(*layout.haggle.centre, alt=False)
+        week.pointed(*layout.shelves[2].centre, alt=False)
         self.assertEqual(week.shop.coin, START_COIN + 13)
-        week.pointed(*layout.orders[1].middle, alt=False)
+        week.pointed(*layout.orders[1].centre, alt=False)
         self.assertIn(Ware.CANDLES, week.day.arriving)
         week.day.queue = [customer(Faction.GUILD, Ware.CRYSTAL)]
-        week.pointed(*layout.away.middle, alt=False)
+        week.pointed(*layout.away.centre, alt=False)
         self.assertEqual(week.day.queue, [])
         play_day(week)
         week.shop.coin = 100
-        week.pointed(*layout.orders[0].middle, alt=False)
-        week.pointed(*layout.shelves[1].middle, alt=True)
+        week.pointed(*layout.orders[0].centre, alt=False)
+        week.pointed(*layout.shelves[1].centre, alt=True)
         self.assertEqual(week.shop.ordered, {Ware.SALVE: 1})
         self.assertIsNone(week.shop.shelves[1])
         week.offer = Offer(Ware.RELIC, 3, 54)
-        week.pointed(*layout.buy.middle, alt=False)
+        week.pointed(*layout.buy.centre, alt=False)
         self.assertEqual(week.shop.stock[Ware.RELIC], 3)
-        week.pointed(*layout.open.middle, alt=False)
+        week.pointed(*layout.open.centre, alt=False)
         self.assertFalse(week.evening)
 
     def test_a_week_runs_seven_days(self) -> None:

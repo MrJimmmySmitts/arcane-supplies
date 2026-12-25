@@ -19,3 +19,4 @@ _.remember_variant  # unused method (src\arcanesupplies\keeper.py)
 _.finished  # unused method (src\arcanesupplies\keeper.py)
 _.prize_earned  # unused method (src\arcanesupplies\keeper.py)
 _.say  # unused method (src\arcanesupplies\keeper.py)
+_.takes  # unused method (src\arcanesupplies\drawing\parts.py): hudkit asks it

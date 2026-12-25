@@ -16,15 +16,17 @@ crate of it, X buys from the smuggler, Enter opens the shop.
 from __future__ import annotations
 
 from arcadekit.core import ArcadeGame, Control, Phase
+from arcadekit.vector import Vec
 
+from arcanesupplies.drawing.week import press
 from arcanesupplies.week import smuggler
+from arcanesupplies.week.day import DAYS as DAYS  # noqa: PLC0414 - apps know it from here
 from arcanesupplies.week.day import Day, Note
 from arcanesupplies.week.layout import WeekLayout, layout_for
 from arcanesupplies.week.shop import CRATE, MOST_STOCK, START_COIN, Shop
 from arcanesupplies.week.smuggler import Offer
 from arcanesupplies.week.wares import FACTIONS, Ware
 
-DAYS = 7
 TRUSTED_AT = 75  # a standing that earns experience when the week ends
 
 
@@ -178,27 +180,5 @@ class Week(ArcadeGame):
         if self.phase is Phase.READY:
             self.start()
             return
-        layout = self.layout
-        for shelf in range(len(self.shop.shelves)):
-            if layout.shelves[shelf].holds(x, y):
-                self.picked = shelf
-                if self.evening:
-                    self.change(shelf, -1 if alt else 1)
-                else:
-                    self.day.hand_over(shelf)
-            elif layout.orders[shelf].holds(x, y):
-                self.picked = shelf
-                if self.evening:
-                    self.order(shelf)
-                else:
-                    self.day.rush(shelf)
-        if self.evening:
-            if layout.buy.holds(x, y):
-                self.buy()
-            elif layout.open.holds(x, y):
-                self.open_shop()
-        elif layout.haggle.holds(x, y):
-            self.day.haggle()
-        elif layout.away.holds(x, y):
-            self.day.turn_away()
+        press(self, Vec(x, y), alt=alt)
         self._score()
