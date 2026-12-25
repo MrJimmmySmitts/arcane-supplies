@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arcanesupplies"
-version = "0.3.5"
+version = "0.4.0"
 description = "Arcane Supplies: keep a magic shop for a week, between the guild, the townsfolk and the guard, on the desktop and Android."
 readme = "README.md"
 requires-python = ">=3.11"
