@@ -16,6 +16,8 @@ offline-only: no accounts, servers or tracking.
   `savekit`, `recordkit`), pinned by tag in `requirements/libs.txt` and asked for by version range in
   `pyproject.toml` (the next minor version is out: a breaking change).
   Code general enough for another game goes there, not here.
+- A shelf or a button is a piece (`drawing/`): how it's drawn and what a press on it does are
+  one class, on a page. Never work out in the rules what a click is on.
 - `task record` and `task record:check` (AlloEngine's recorder) prove a change in the code
   changed nothing in play: record before it, check after it. Add a scene for anything new.
 - `mobile/`: the Android project. `mobile/src/arcanesupplies` and the libraries there are

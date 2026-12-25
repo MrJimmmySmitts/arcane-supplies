@@ -30,6 +30,7 @@ from arcanesupplies.week.customers import Customer, arrive
 from arcanesupplies.week.shop import CRATE, MOST_STOCK, Shop
 from arcanesupplies.week.wares import Faction, Ware
 
+DAYS = 7  # in a week
 DAY = 90.0  # seconds from opening to closing
 QUEUE = 5  # customers waiting at once (more look in and leave)
 FIRST_AT = 1.0

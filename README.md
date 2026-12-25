@@ -54,10 +54,10 @@ The tasks are in `Taskfile.yml` ([taskfile.dev](https://taskfile.dev)): `task --
 | Module | What's in it |
 | --- | --- |
 | `week/` | The Week (no toolkit, like everything but the apps): `wares` (the ten wares, the factions, what a level opens), `shop` (coin, stock, shelves, standings, heat, crates), `customers` (who comes in, what they want and pay), `day` (a day's trading and the guard's inspections), `smuggler`, `layout` (where things sit, wide and upright) and `game` (the seven days and the evenings between) |
-| `classic/` | Classic: the old Storefront's single day (`store`) and its layout |
+| `classic/` | Classic: the old Storefront's single day (`store`), what it deals in (`goods`) and its layout |
 | `shopkeeper`, `modes`, `progress` | Who keeps the shop (their level), the Week and Classic and `make()`, and experience from days traded and trust earned, and levels |
 | `palette` | The light and dark themes |
-| `drawing/` | Drawn through sketchkit's `Sketch`: `parts` (shelves, buttons, bars, the standings), `day`, `evening` (and the week's end), `said` (the notes' words), `classic`, `game` (either) |
+| `drawing/` | The shop as hudkit pages, drawn through sketchkit's `Sketch`: a shelf or a button is a piece that draws itself and answers a press. `parts` (a shelf, bars, the standings), `day`, `evening` (and the week's end), `week` (the page it's on, drawn and pressed), `said` (the notes' words), `classic`, `game` (either) |
 | `save`, `ledger` | The save file (checked as it's read), and noting a finished game in it |
 | `words` | What's said: a finished game, the shopkeeper's level, the records |
 | `spec`, `keeper` | The game as arcadeshell's screens show it, and the host they're given over the save |

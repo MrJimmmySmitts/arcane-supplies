@@ -20,11 +20,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
 
 from alloengine.recording import Look, Scene
 from arcadekit.core import STEPS_A_SECOND, Control
+from hudkit.place import Box
 from sketchkit.sketch import Sketch
 from test_drawing import Recorder
 
-from arcanesupplies.classic.layout import Box
-from arcanesupplies.classic.store import GOODS, Good, Store
+from arcanesupplies.classic.goods import GOODS, Good
+from arcanesupplies.classic.store import Store
 from arcanesupplies.drawing.game import draw_game
 from arcanesupplies.drawing.said import said
 from arcanesupplies.modes import CLASSIC, WEEK, make
@@ -150,7 +151,7 @@ class Hand:
         game = self.game
         if self.clicks:
             boxes = game.layout.orders if what == "crate" else game.layout.shelves
-            game.point(*boxes[shelf].middle, alt=what == "change" and self.random.random() < 0.3)
+            game.point(*boxes[shelf].centre, alt=what == "change" and self.random.random() < 0.3)
             return
         while game.picked != shelf:
             _tap(game, Control.RIGHT if self.random.random() < 0.7 else Control.LEFT)
@@ -160,7 +161,7 @@ class Hand:
         """Press one of the shop's other buttons, or its key."""
         if self.clicks:
             box: Box = getattr(self.game.layout, what)
-            self.game.point(*box.middle)
+            self.game.point(*box.centre)
             return
         keys = {"haggle": Control.UP, "away": Control.ALT, "buy": Control.ALT}
         _tap(self.game, keys.get(what, Control.ACTION))
@@ -213,13 +214,13 @@ def _boxes(game: Game) -> dict[str, Box]:
 
 def _around(box: Box) -> Iterator[tuple[float, float]]:
     """Give the middle of ``box``, points just inside each edge, and points just outside."""
-    across, down = box.middle
+    across, down = box.centre
     yield across, down
-    right, bottom = box.left + box.width, box.top + box.height
+    right, bottom = box.right, box.bottom
     for off in (BESIDE, -BESIDE):
-        yield box.left + off, down
+        yield box.x + off, down
         yield right - off, down
-        yield across, box.top + off
+        yield across, box.y + off
         yield across, bottom - off
 
 
@@ -322,7 +323,7 @@ def opened(mode: str, control: Control | None) -> Iterator[str | Look]:
     """Open the shop on a key, or a click on its first shelf, which does nothing more."""
     game = make(1, mode)
     if control is None:
-        game.point(*game.layout.shelves[0].middle)
+        game.point(*game.layout.shelves[0].centre)
     else:
         _tap(game, control)
     yield state(game)

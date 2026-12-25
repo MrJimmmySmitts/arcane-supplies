@@ -15,7 +15,7 @@ import math
 from dataclasses import dataclass
 from functools import cache
 
-from arcanesupplies.classic.layout import Box
+from hudkit.place import Box
 
 SPOTS = 5  # places in the queue
 SHELF_WIDE = 5.6  # a shelf's height, wide
@@ -68,7 +68,7 @@ def _wide(count: int) -> WeekLayout:
         width,
         height,
         tuple(shelves),
-        tuple(Box(box.left + 0.3, 7.0, box.width - 0.6, 1.4) for box in shelves),
+        tuple(Box(box.x + 0.3, 7.0, box.width - 0.6, 1.4) for box in shelves),
         counter=Box(1.0, 9.3, 20.0, 0.8),
         deal=deal,
         haggle=Box(22.7, 11.7, 3.9, 1.5),
@@ -91,11 +91,11 @@ def _tall(count: int) -> WeekLayout:
     width = 20.0
     rows = 1 if count <= 4 else 2
     shelves = _shelves(count, 0.6, 19.3, rows, SHELF_TALL)
-    orders = tuple(Box(box.left + 0.1, box.top + box.height + 0.2, box.width - 0.2, 1.5)
+    orders = tuple(Box(box.x + 0.1, box.bottom + 0.2, box.width - 0.2, 1.5)
                    for box in shelves)  # fmt: skip
-    top = max(box.top + box.height for box in orders) + 0.6
+    top = max(box.bottom for box in orders) + 0.6
     deal = Box(0.6, top + 0.9, 18.8, 4.6)
-    button = deal.top + 2.6
+    button = deal.y + 2.6
     queue = top + 9.8
     status = queue + 6.6
     return WeekLayout(
@@ -116,7 +116,7 @@ def _tall(count: int) -> WeekLayout:
         summary=Box(0.6, queue - 0.2, 9.0, 5.6),
         smuggler=Box(10.4, queue - 0.2, 9.0, 5.6),
         buy=Box(11.0, queue + 3.6, 7.8, 1.7),
-        open=Box(4.0, deal.top + 1.0, 12.0, 2.4),
+        open=Box(4.0, deal.y + 1.0, 12.0, 2.4),
         banner_at=queue + 2.7,
         touch=True,
     )

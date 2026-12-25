@@ -13,15 +13,17 @@ The game itself, without the standalone save, its progress or its keeper
 - :class:`Week` (the week's game), its :data:`DAYS`, a day's length :data:`DAY`, the
   :data:`START_COIN` it opens with, its :class:`Customer` and the :class:`Ware` and
   :class:`Faction` it sells and answers to.
-- :class:`Store` (the classic single day), its layout's :class:`Box` and the upright
-  layout :data:`TALL`.
+- :class:`Store` (the classic single day), the :class:`Box` the layouts are made of (the kits')
+  and its upright layout :data:`TALL`.
 
 ``tests/test_embed.py`` checks that none of this brings in the standalone app.
 """
 
 from __future__ import annotations
 
-from arcanesupplies.classic.layout import TALL, Box
+from hudkit.place import Box
+
+from arcanesupplies.classic.layout import TALL
 from arcanesupplies.classic.store import Store
 from arcanesupplies.modes import CLASSIC, MODES, WEEK, make
 from arcanesupplies.shopkeeper import Shopkeeper
