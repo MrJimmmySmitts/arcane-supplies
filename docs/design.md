@@ -1,13 +1,39 @@
-# Arcane Supplies: the design
+# Arcane Supplies
 
-Arcane Supplies grew out of Number Go Up's Storefront (phase 5f of its Town Square
-plan). The Storefront was a single timed day of serving customers. Arcane Supplies
-makes it a magic shop kept for a week, with three factions to please and a smuggler
-to tempt you. Decided 2026-12-08.
+Keep a magic shop for a week: seven short days, three factions to please, and a smuggler at the back
+door.
+
+## What it is
+
+Arcane Supplies grew out of Number Go Up's Storefront (phase 5f of its Town Square plan). The
+Storefront was a single timed day of serving customers. Arcane Supplies makes it a magic shop
+kept for a week, with three factions to please and a smuggler to tempt you. Decided 2026-12-08.
 
 How it began, inside Number Go Up, is in [origins.md](origins.md).
 
-## The week
+Serve a faction well and more of its people come, and pay more. Smuggling pays a little more on
+average, but the guard is watching. There are two modes: **Week**, the magic shop, and **Classic**,
+the single day it grew from.
+
+It's free and offline: no accounts, servers or tracking. It runs on Windows, Linux and Android,
+and inside Number Go Up as one of its Side Quests.
+
+## The world
+
+You keep a magic shop in a town of mages, townsfolk and guards. There's no story beyond that: the
+world is who comes in, and the tone is busy, with a little temptation.
+
+| Who | What they're after |
+| --- | --- |
+| Townsfolk | Everyday charms: healing salve, warding candles, lucky charms. Most of the customers |
+| The mage guild | Mana crystals, spell scrolls and, once they trust the shop, phoenix feathers |
+| The town guard | Blade oil and truth tincture; also out on patrol, and inspecting the shelves when the heat is high |
+| Hooded strangers | Shadow dust and cursed relics, paying well |
+| The smuggler | Calls some evenings, with illicit wares to sell |
+
+## How it plays
+
+### The week
 
 A week is one game of seven days (`week/game.py`). It isn't saved partway: a week takes
 about ten minutes. The score is the coin made over the week: the till at the end less
@@ -38,27 +64,7 @@ at half speed. A customer whose patience runs out walks out.
 
 Overnight the crates come in and the heat cools by 10.
 
-## Wares and shelves
-
-| Ware | Price | Cost | Faction | Opens at level |
-| --- | --- | --- | --- | --- |
-| Healing salve | 6 | 3 | Townsfolk | 1 |
-| Warding candles | 8 | 4 | Townsfolk | 1 |
-| Mana crystal | 14 | 7 | Guild | 1 |
-| Lucky charm | 10 | 5 | Townsfolk | 2 |
-| Spell scroll | 20 | 10 | Guild | 3 |
-| Blade oil | 12 | 6 | Guard | 3 |
-| Truth tincture | 18 | 9 | Guard | 4 |
-| Phoenix feather | 35 | 18 | Guild | 6, and the guild's standing at 70 or more |
-| Shadow dust (illicit) | 36 | 10 | Hooded | the smuggler only |
-| Cursed relic (illicit) | 60 | 18 | Hooded | the smuggler only |
-
-The shop opens with 3 shelves, and gains one at levels 3, 5 and 7 (6 at most). It
-opens the week with 4 of each ware on its shelves. A customer asks for any of their
-faction's open wares, shelved or not. So once there are more wares than shelves,
-choosing what to shelve matters.
-
-## Standings
+### Standings
 
 The guild, the townsfolk and the guard each think of the shop from 0 to 100, starting
 at 50 (`week/shop.py`):
@@ -81,7 +87,7 @@ while something illicit is out on a shelf. Four in ten customers open with a low
 Guards also come **on patrol**, wanting nothing. They come with a weight of 0.5, one
 more for each 30 heat, and they stay 4 s, then move on. Seeing them out costs nothing.
 
-## The heat and inspections
+### The heat and inspections
 
 Each illicit sale raises the heat by 10; it cools by 10 overnight, and runs from 0 to
 100. A guard reaching the counter inspects if the heat is 50 or more (30 or more if
@@ -93,14 +99,7 @@ their standing is below 30):
 
 If guard standing reaches 0, the guard shuts the shop and the week ends.
 
-## The smuggler
-
-From the first evening, the smuggler calls six evenings in ten (`week/smuggler.py`)
-with three of one illicit ware: shadow dust, or three times in ten a cursed relic. The
-bundle costs the wares' cost (30c for dust, 54c for relics) and can only be bought
-whole. The wares go on a shelf like any other.
-
-## Levels and experience
+### Levels and experience
 
 A week earns one point of experience for each day traded, and one for each faction at
 75 or more when it ends: at most 10 a week (`progress.py`). Level 2 takes 2 points,
@@ -108,13 +107,141 @@ level 3 takes 4 more, level 4 takes 6 more, and so on, up to level 7 (42 in all,
 five good weeks). The level opens wares and shelves and changes nothing else. In Number
 Go Up, the character's level is used instead.
 
-## Classic
+### Records
+
+Each mode keeps its top 10 scores, each with the day it was played. A win always pops
+them up (arcadeshell's records), the new game marked and the other mode's a pick away;
+any other game does if it places, so the first ten games of a mode always do, then only
+the ones that make the top 10.
+
+<!-- engine: controls -->
+### Controls
+
+- By day: click a shelf to sell the customer what they want
+- Haggle asks for more
+- Rush restocks now, dearly
+- Keys: ← → pick a shelf, Enter sells, ↑ haggles, ↓ rushes, X turns away
+- In the evening: click a shelf to change its ware, Order crates for the morning, Open for the next day
+
+| Control | Keys |
+| --- | --- |
+| Left | Left, A |
+| Right | Right, D |
+| Up | Up, W |
+| Down | Down, S |
+| Action | Enter |
+| Alt | X |
+| Pause | Space |
+
+Variants: Week, Classic.
+<!-- engine: end -->
+
+## What's in it
+
+### Wares and shelves
+
+| Ware | Price | Cost | Faction | Opens at level |
+| --- | --- | --- | --- | --- |
+| Healing salve | 6 | 3 | Townsfolk | 1 |
+| Warding candles | 8 | 4 | Townsfolk | 1 |
+| Mana crystal | 14 | 7 | Guild | 1 |
+| Lucky charm | 10 | 5 | Townsfolk | 2 |
+| Spell scroll | 20 | 10 | Guild | 3 |
+| Blade oil | 12 | 6 | Guard | 3 |
+| Truth tincture | 18 | 9 | Guard | 4 |
+| Phoenix feather | 35 | 18 | Guild | 6, and the guild's standing at 70 or more |
+| Shadow dust (illicit) | 36 | 10 | Hooded | the smuggler only |
+| Cursed relic (illicit) | 60 | 18 | Hooded | the smuggler only |
+
+The shop opens with 3 shelves, and gains one at levels 3, 5 and 7 (6 at most). It
+opens the week with 4 of each ware on its shelves. A customer asks for any of their
+faction's open wares, shelved or not. So once there are more wares than shelves,
+choosing what to shelve matters.
+
+### The smuggler
+
+From the first evening, the smuggler calls six evenings in ten (`week/smuggler.py`)
+with three of one illicit ware: shadow dust, or three times in ten a cursed relic. The
+bundle costs the wares' cost (30c for dust, 54c for relics) and can only be bought
+whole. The wares go on a shelf like any other.
+
+### Classic
 
 The old Storefront's single day, unchanged (`classic/`): bread, cheese, candles and
 rope; three stars; its own best score. Old Storefront scores in Number Go Up count as
 Classic's. It earns no experience, and neither mode gives prizes yet.
 
-## Tuning
+## What it's made of
+
+<!-- engine: roles -->
+### Entity: what's there
+
+None of its own.
+
+### Behaviour: where they go next
+
+None of its own.
+
+### Action: what's done
+
+None of its own.
+
+### Effect: what's on someone for a while
+
+None of its own.
+
+### Rule: what's in force, told of each moment
+
+None of its own.
+
+### Piece: what's on the screen
+
+- **Fixture**: Something in the shop only to look at: a press goes through it.
+- **GoodShelf**: A shelf of the classic's: a press hands its good to the customer at the front.
+- **Crate**: The button under a shelf of the classic's: a crate of its good.
+- **AskMore**: The classic's button that asks the customer at the front for more.
+- **SendOff**: The classic's button that sends the customer at the front off.
+- **Shelf**: A shelf of the week's: its ware, price and stock (the picked one framed twice).
+  - **ForSale**: A shelf by day: a press hands its ware to the customer at the front.
+  - **ToFill**: A shelf in the evening: a press puts the next ware on it.
+- **Rush**: The button under a shelf by day: a crate of its ware now, dearly.
+- **Haggle**: The button that asks the customer at the front for more.
+- **Away**: The button that sends the customer at the front off.
+- **Order**: The button under a shelf in the evening: a crate of its ware for the morning.
+- **Buy**: The button that buys the smuggler's bundle.
+- **OpenShop**: The button that ends the evening and opens the shop for the next day.
+<!-- engine: end -->
+
+## How it looks and sounds
+
+A light theme and a dark one, arcane indigo on each (`palette`). The drawing uses only the theme's
+colours, so an app's own palette draws it as well.
+
+It's in plain shapes, with no art: shelves, buttons and bars, and a placeholder for each customer
+under a tag in their faction's colour (townsfolk green, guild purple, guard amber, hooded red). The
+heat is red, and so is the edge of an illicit ware's shelf. There's no sound.
+
+The phone lays the shop out upright (`week/layout.py`): the shelves in up to two rows
+of three, each with its crate button under it, then the counter, the deal, the
+standings, the queue, and the till at the bottom. In the evening, the deal's place
+holds Open shop, and the queue's holds the day's summary and the smuggler.
+
+## What was decided
+
+- **A week, not a day.** What you shelve and order in the evening is what the next day tests.
+- **Evenings are untimed.** The day is the busy part; planning isn't rushed.
+- **A week isn't saved partway**: it takes about ten minutes.
+- **A level opens things, and makes nothing stronger**: more shelves and dearer wares.
+- **Smuggling is a gamble that pays a little**, never the way to play.
+- **The old day stays**, as Classic, so its scores still count.
+- **One of the engine's roles** (December 2026). Every shelf and button is a piece, so how it's
+  drawn and what a press on it does are one class. The factions were looked at as rules and left
+  alone: all four are there all week, nothing is told to all of them, and they differ mostly in
+  numbers. Nobody moves about or fights, so there are no entities, behaviours or actions, and a rush
+  crate is a single countdown, so there are no effects. Something that changes a week, such as a
+  festival or a curse on the shop, would be a rule.
+
+### Tuning
 
 The numbers were tuned with a bot (not part of the repository) playing 20 weeks a row
 at levels 1, 3, 5 and 7. The bot reacts once a second (or every 2 s, for a slower
@@ -131,17 +258,20 @@ tuning aimed at three things:
   sales were enough to draw an inspection, and smuggling always lost). Shadow dust went
   from 30 to 36 and the cursed relic from 50 to 60.
 
-The phone lays the shop out upright (`week/layout.py`): the shelves in up to two rows
-of three, each with its crate button under it, then the counter, the deal, the
-standings, the queue, and the till at the bottom. In the evening, the deal's place
-holds Open shop, and the queue's holds the day's summary and the smuggler.
+## Where it stands
 
-The day, the evening and the week's end are each a page of AlloEngine's pieces (`drawing/`): a
-shelf or a button says how it's drawn and what a press on it does.
+Both modes are built, on the computer and the phone. Version 0.4.0 plays as 0.3.5 did: it moved the
+game onto AlloEngine, and its window and phone screen are arcadeshell's.
 
-## Records
+Haggle, Turn away and the crate buttons answer a press even while they aren't drawn (Haggle
+with no customer says no one's asking), as they always have.
 
-Each mode keeps its top 10 scores, each with the day it was played. A win always pops
-them up (arcadeshell's records), the new game marked and the other mode's a pick away;
-any other game does if it places, so the first ten games of a mode always do, then only
-the ones that make the top 10.
+<!-- engine: kits -->
+Made with: arcadekit, sketchkit, hudkit, arcadeshell, recordkit, savekit.
+<!-- engine: end -->
+
+## What's next
+
+- Tuning by playing: the figures above are a bot's.
+- Art, in place of the plain shapes, and sound.
+- Undecided: prizes. Neither mode gives any yet, on its own or in Number Go Up.
